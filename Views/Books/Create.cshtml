@@ -1,0 +1,53 @@
+﻿@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = "Add Book";
+}
+
+<h2>Add Book</h2>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <strong>Please fix the following errors:</strong>
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Book Title</label>
+        <input asp-for="Title" class="form-control" placeholder="Enter book title" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AuthorID" class="form-label">Author</label>
+        <select asp-for="AuthorID" asp-items="ViewBag.Authors" class="form-control">
+            <option value="">-- Select Author --</option>
+        </select>
+        <span asp-validation-for="AuthorID" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Genres</label>
+        <select name="selectedGenres" asp-items="ViewBag.Genres" multiple class="form-control" size="6"></select>
+        <small class="text-muted">Hold CTRL to select multiple genres.</small>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Book</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

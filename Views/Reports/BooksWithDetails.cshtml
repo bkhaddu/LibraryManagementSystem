@@ -1,0 +1,32 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+<h2>Advanced Query: Books With Authors and Genres</h2>
+
+<p>
+    This page uses EF Core Include and ThenInclude to fetch related data efficiently.
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Book Title</th>
+            <th>Author</th>
+            <th>Author Bio</th>
+            <th>Genres</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author?.Name</td>
+                <td>@book.Author?.Bio</td>
+                <td>
+                    @string.Join(", ", book.BookGenres.Select(bg => bg.Genre.GenreName))
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

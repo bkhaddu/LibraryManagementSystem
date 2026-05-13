@@ -1,0 +1,37 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+<h2>Books</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add New Book</a>
+<a asp-controller="Authors" asp-action="Index" class="btn btn-dark mb-3">Authors</a>
+<a asp-controller="Genres" asp-action="Index" class="btn btn-secondary mb-3">Genres</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Book ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genres</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.BookID</td>
+                <td>@book.Title</td>
+                <td>@book.Author?.Name</td>
+                <td>
+                    @string.Join(", ", book.BookGenres.Select(bg => bg.Genre.GenreName))
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@book.BookID" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@book.BookID" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,20 @@
+﻿@model LibraryManagementSystem.Models.Book
+
+<h2>Delete Book</h2>
+
+<p>Are you sure you want to delete this book?</p>
+
+<div class="alert alert-danger">
+    <strong>@Model.Title</strong>
+    <br />
+    Author: @Model.Author?.Name
+    <br />
+    Genres: @string.Join(", ", Model.BookGenres.Select(bg => bg.Genre.GenreName))
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="BookID" />
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
